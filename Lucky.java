@@ -8,7 +8,6 @@ public class Lucky {
         @Override
         public void run() {
             while (true) {
-                // Atomic operation: gets the current value and increments it in one step
                 int currentX = x.incrementAndGet();
 
                 if (currentX > 999999) break;
@@ -24,7 +23,6 @@ public class Lucky {
     }
 
     public static void main(String[] args) throws InterruptedException {
-        // Same main method logic as above...
         Thread t1 = new LuckyThread();
         Thread t2 = new LuckyThread();
         Thread t3 = new LuckyThread();
